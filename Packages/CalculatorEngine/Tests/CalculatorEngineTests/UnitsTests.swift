@@ -222,6 +222,9 @@ struct UnitsTests {
     @Test(
         arguments: [
             .display("5 feet 3 inches to cm", "160.02 cm"),
+            .display("5 ft 3 in in cm", "160.02 cm"),
+            .display("5 ft 3 in in in", "63 in"),
+            .display("6 ft 2 in - 3 in in cm", "180.34 cm"),
             .display("5 feet 3 inches", "5.25 ft"),
             .display("1hr 30min", "1.5 hr"),
             .display("5feet + 1m", "2.524 m"),

@@ -207,6 +207,12 @@ enum CalcQuantity {
             if tokens[index] == .op(.open) { depth += 1 }
             if tokens[index] == .op(.close) { depth -= 1 }
             guard depth == 0, index + 1 < end, CalcUnits.isConnector(tokens[index]) else { continue }
+            // `5 ft 6 in in cm`: with a number before it and a connector after it, "in" is inches.
+            if index > start, tokens[index] == .ident("in"), numberValue(tokens[index - 1]) != nil,
+                CalcUnits.isConnector(tokens[index + 1])
+            {
+                continue
+            }
             if index + 2 == end, case .ident(let name) = tokens[index + 1] { return (index, name) }
             if index + 4 == end || index + 3 == end {
                 let pair = targetName(tokens[(index + 1)..<end])
